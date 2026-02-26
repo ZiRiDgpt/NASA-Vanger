@@ -1,0 +1,161 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Космическое агентство NASA</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" />
+  <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg">
+      <div class="container-xl">
+
+        <button class="navbar-toggler order-0" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navbarMain"
+                aria-controls="navbarMain" aria-expanded="false" aria-label="Меню">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <a class="navbar-brand order-1" href="#">
+          <img src="{% static 'images/nasa-logo 1.png' %}" alt="NASA" class="nasa-logo" />
+        </a>
+
+        <a href="/admin/" class="btn btn-login d-lg-none order-2 ms-auto">ВХОД</a>
+
+        <div class="collapse navbar-collapse order-3" id="navbarMain">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link" href="#advantages">ПРЕИМУЩЕСТВА</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#photos">ФОТОГРАФИИ</a>
+            </li>
+          </ul>
+          <div class="d-none d-lg-flex">
+            <a href="/admin/" class="btn btn-login">ВХОД</a>
+          </div>
+        </div>
+
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero-section" id="advantages">
+    <div class="container-xl">
+
+      <div class="row justify-content-center text-center mb-4 mb-lg-5">
+        <div class="col-lg-8">
+          <h1 class="hero-title">Космическое агентство</h1>
+          <p class="hero-desc">
+            Национальное управление по аэронавтике и исследованию космического
+            пространства — ведомство, относящееся к федеральному правительству
+            США и подчиняющееся непосредственно президенту США.
+          </p>
+        </div>
+      </div>
+
+      <div class="row align-items-center gy-4">
+
+        <div class="col-lg-5 order-2 order-lg-1">
+          <div class="earth-wrap">
+            <img src="{% static 'images/hero_earth.png' %}" alt="Земля из космоса" class="earth-img" />
+          </div>
+        </div>
+
+        <div class="col-lg-7 order-1 order-lg-2">
+          <div class="row g-3 g-lg-4">
+
+            <div class="col-6">
+              <div class="feature-card">
+                <img src="{% static 'images/icon_shuttle.png' %}" alt="Шаттл" class="feature-icon-img" />
+                <p class="feature-text">Спейс шаттлы&nbsp;— пилотируемые корабли</p>
+              </div>
+            </div>
+
+            <div class="col-6">
+              <div class="feature-card">
+                <img src="{% static 'images/icon_telescope.png' %}" alt="Телескоп" class="feature-icon-img" />
+                <p class="feature-text">Лучшее телескопическое оборудование</p>
+              </div>
+            </div>
+
+            <div class="col-6">
+              <div class="feature-card">
+                <img src="{% static 'images/icon_moon.png' %}" alt="Луна" class="feature-icon-img" />
+                <p class="feature-text">Исследовательские станции на Луне&nbsp;— шаг к новым открытиям!</p>
+              </div>
+            </div>
+
+            <div class="col-6">
+              <div class="feature-card">
+                <img src="{% static 'images/icon_medal.png' %}" alt="Медаль" class="feature-icon-img" />
+                <p class="feature-text">Золотая медаль по научным исследованиям</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="photos-section" id="photos">
+    <div class="container-xl">
+
+      <h2 class="section-title text-center">Фотографии</h2>
+
+      {% if photos %}
+      <div class="slider-wrapper">
+
+        <div class="slider-main">
+          {% for photo in photos %}
+          <div class="slide-item">
+            <a href="{{ photo.image.url }}" data-fancybox="gallery" data-caption="{{ photo.title }}">
+              <img src="{{ photo.image.url }}" alt="{{ photo.title }}" class="slide-main-img" />
+            </a>
+          </div>
+          {% endfor %}
+        </div>
+
+        <div class="slider-nav-area">
+          <button class="slider-btn slider-prev" aria-label="Назад">
+            <i class="bi bi-arrow-left"></i>
+          </button>
+          <div class="slider-nav">
+            {% for photo in photos %}
+            <div class="slide-nav-item">
+              <img src="{{ photo.image.url }}" alt="{{ photo.title }}" class="slide-thumb" />
+            </div>
+            {% endfor %}
+          </div>
+          <button class="slider-btn slider-next" aria-label="Вперёд">
+            <i class="bi bi-arrow-right"></i>
+          </button>
+        </div>
+
+      </div>
+
+      {% else %}
+      <p class="text-center text-muted py-5">Добавьте фотографии в <a href="/admin/">админке</a> (Галерея → Фотографии слайдера)</p>
+      {% endif %}
+
+    </div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+  <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>
